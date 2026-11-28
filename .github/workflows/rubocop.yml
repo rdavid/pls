@@ -44,6 +44,6 @@ jobs:
           bundler-cache: true
       - uses: reviewdog/action-rubocop@v2.23.0
         with:
-          reporter: github-pr-review  # Default is github-pr-check
+          reporter: github-pr-review
           skip_install: true
           use_bundler: true
