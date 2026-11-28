@@ -9,6 +9,10 @@ gem 'httparty'
 gem 'minitest'
 gem 'rake'
 gem 'webmock'
+group :pages do
+  gem 'asciidoctor'
+  gem 'logger'
+end
 group :rubocop do
   gem 'rubocop'
   gem 'rubocop-minitest'

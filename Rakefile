@@ -6,7 +6,9 @@
 
 require 'rake/clean'
 require 'bundler/gem_helper'
+require 'rubocop/rake_task'
 
+CLEAN.include '_site'
 CLOBBER.include 'pkg'
 
 module Bundler
@@ -22,6 +24,21 @@ end
 Bundler::GemHelper.install_tasks
 
 task default: %w[test]
+
+desc 'Build the GitHub Pages site'
+task :pages do
+  mkdir_p '_site'
+  cp '.github/pages/favicon.svg', '_site/favicon.svg'
+  sh 'asciidoctor',
+     '--attribute', 'docinfo=private',
+     '--attribute', 'docinfodir=.github/pages',
+     '--attribute', 'pages-build',
+     '--failure-level', 'WARN',
+     '--out-file', '_site/index.html',
+     'README.adoc'
+end
+
+RuboCop::RakeTask.new
 
 desc 'Run the test suite'
 task :test do
