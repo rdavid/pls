@@ -9,8 +9,6 @@ require 'optparse'
 module Pls
   # Parses command-line options for the package name and version flags.
   class Configurator
-    attr_reader :files
-
     DIC = [
       ['-p', '--pac package', 'Sets the package name.', String, :pac]
     ].freeze

@@ -13,9 +13,7 @@ module Pls
 
     def out(pac, del)
       key = pac.keys[0]
-      del.times { print ' ' }
-      print key
-      puts "\n"
+      puts "#{' ' * del}#{key}"
       pac[key].each { |sub| out(sub, del + 2) }
     end
 

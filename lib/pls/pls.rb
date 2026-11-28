@@ -46,9 +46,9 @@ module Pls
       threads = []
       mut = Mutex.new
       dep.each_key do |pac|
-        threads << Thread.new(pac, arr) do |p, a|
-          dat = build(p)
-          mut.synchronize { a << dat }
+        threads << Thread.new do
+          dat = build(pac)
+          mut.synchronize { arr << dat }
         end
       end
       threads.each(&:join)
@@ -59,9 +59,7 @@ module Pls
     # An empty array marks a resolved package without dependencies.
     # The cache lasts for a single run, so entries never expire.
     def read_cache(pac)
-      arr = []
-      @mut_dat.synchronize { arr = @dat[pac] }
-      arr
+      @mut_dat.synchronize { @dat[pac] }
     end
 
     def write_cache(pac, arr)
