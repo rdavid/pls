@@ -5,14 +5,14 @@ name: rake
 'on':
   pull_request:
     paths: &paths
-      - 'bin/**'
-      - 'lib/**'
-      - 'test/**'
-      - 'Gemfile'
-      - 'Gemfile.lock'
-      - 'Rakefile'
-      - 'pls.gemspec'
-      - '.github/workflows/rake.yml'
+      - bin/**
+      - lib/**
+      - test/**
+      - Gemfile
+      - Gemfile.lock
+      - Rakefile
+      - pls.gemspec
+      - .github/workflows/rake.yml
   push:
     branches: [master]
     paths: *paths

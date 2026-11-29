@@ -15,7 +15,7 @@ name: lychee
     branches: [master]
     paths: *paths
   schedule:
-    - cron: '0 5 * * 1'
+    - cron: 0 5 * * 1
   workflow_dispatch:
 permissions:
   contents: read

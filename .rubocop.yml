@@ -3,7 +3,7 @@
 ---
 AllCops:
   Exclude:
-    - 'vendor/**/*'
+    - vendor/**/*
   DisplayCopNames: true
   TargetRubyVersion: 3.2
   SuggestExtensions: false

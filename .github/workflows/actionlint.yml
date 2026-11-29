@@ -8,7 +8,7 @@ name: actionlint
 'on':
   pull_request:
     paths: &paths
-      - '.github/workflows/**'
+      - .github/workflows/**
   push:
     branches: [master]
     paths: *paths

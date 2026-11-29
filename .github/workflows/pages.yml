@@ -22,7 +22,7 @@ name: pages
 permissions:
   contents: read
 concurrency:
-  group: pages-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 defaults:
   run:

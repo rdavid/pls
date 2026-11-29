@@ -5,10 +5,10 @@ name: dependency-review
 'on':
   pull_request:
     paths:
-      - 'Gemfile'
-      - 'Gemfile.lock'
-      - 'pls.gemspec'
-      - '.github/workflows/**'
+      - Gemfile
+      - Gemfile.lock
+      - pls.gemspec
+      - .github/workflows/**
 permissions:
   contents: read
 concurrency:
