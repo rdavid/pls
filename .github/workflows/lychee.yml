@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# The weekly schedule catches links that break without a local change.
+---
+name: lychee
+'on':
+  pull_request:
+    paths: &paths
+      - README.adoc
+      - pls.gemspec
+      - .github/pages/**
+      - .github/workflows/lychee.yml
+  push:
+    branches: [master]
+    paths: *paths
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lychee:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: >-
+            --no-progress
+            README.adoc
+            pls.gemspec
+            .github/pages/README-docinfo.html
