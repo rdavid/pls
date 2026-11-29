@@ -101,9 +101,9 @@ Run `pls` with no options to print this help:
 
 [,sh]
 ----
-pls [options]
-  -p, --pac package                Sets the package name.
-  -v, --version                    Shows the version.
+Usage: pls [options].
+    -p, --pac package                Sets the package name.
+    -v, --version                    Shows the version.
 ----
 
 Print the dependency tree of `express`, with the output abridged here:
