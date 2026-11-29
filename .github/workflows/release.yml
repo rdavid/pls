@@ -51,5 +51,6 @@ jobs:
       - uses: rubygems/release-gem@v1.4.2
       - run: gh release create "${GITHUB_REF_NAME}" pkg/*.gem
           --generate-notes
+          --verify-tag
         env:
           GH_TOKEN: ${{ github.token }}

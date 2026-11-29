@@ -9,9 +9,6 @@ name: pages
 'on':
   pull_request:
     paths: &paths
-      - Gemfile
-      - Gemfile.lock
-      - Rakefile
       - README.adoc
       - .github/pages/**
       - .github/workflows/pages.yml
